@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah Lee — HR Business Partner</title>
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy2: #1b2d42;
+    --teal: #00b4d8;
+    --teal2: #0077b6;
+    --gold: #e9c46a;
+    --light: #f8f9fa;
+    --muted: #8899aa;
+    --card: #162032;
+    --white: #ffffff;
+    --radius: 16px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{color:var(--gold)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(13,27,42,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,180,216,0.15);padding:0 24px}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{font-weight:700;font-size:1.1rem;color:var(--gold);letter-spacing:0.5px}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);font-size:.88rem;font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--teal)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+  #mob-menu{display:none}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(0,119,182,0.22) 0%,transparent 65%),radial-gradient(ellipse at 20% 80%,rgba(0,180,216,0.1) 0%,transparent 55%)}
+  .hero-grid{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+  .hero-text h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:12px}
+  .hero-text h1 span{background:linear-gradient(135deg,var(--teal),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-role{font-size:1.1rem;color:var(--teal);font-weight:600;letter-spacing:.5px;margin-bottom:20px}
+  .hero-tagline{font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.7;max-width:540px;margin-bottom:32px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+  .badge{padding:6px 14px;border:1px solid rgba(0,180,216,0.35);border-radius:40px;font-size:.8rem;color:var(--teal);background:rgba(0,180,216,0.08);font-weight:500}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 28px;border-radius:40px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.25s;border:none;letter-spacing:.3px}
+  .btn-primary{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,180,216,.4)}
+  .btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+  .btn-outline:hover{background:var(--gold);color:var(--navy)}
+
+  /* PHOTO CARD */
+  .photo-card{position:relative}
+  .photo-wrap{width:340px;height:400px;border-radius:24px;overflow:hidden;border:3px solid rgba(0,180,216,0.3);box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative;margin:0 auto}
+  .photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top}
+  .photo-tag{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid rgba(0,180,216,0.3);border-radius:12px;padding:10px 20px;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .dot{width:8px;height:8px;background:#2ecc71;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.4)}50%{box-shadow:0 0 0 6px rgba(46,204,113,0)}}
+
+  /* SECTIONS */
+  section{padding:90px 24px}
+  .section-inner{max-width:1100px;margin:0 auto}
+  .section-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:10px}
+  .section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:48px;line-height:1.2}
+  .section-title em{font-style:normal;color:var(--gold)}
+
+  /* STATS */
+  .stats-bg{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,180,216,0.12)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat-item{padding:44px 28px;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
+  .stat-item:last-child{border-right:none}
+  .stat-num{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:900;background:linear-gradient(135deg,var(--teal),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;display:block;margin-bottom:8px}
+  .stat-label{font-size:.85rem;color:var(--muted);font-weight:500;line-height:1.4}
+
+  /* RADAR */
+  .radar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  #radarCanvas{display:block;margin:0 auto;max-width:100%}
+  .skill-legend{display:flex;flex-direction:column;gap:14px}
+  .legend-item{display:flex;align-items:center;gap:12px}
+  .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .legend-bar-wrap{flex:1}
+  .legend-label{font-size:.82rem;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+  .legend-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+  .legend-fill{height:100%;border-radius:3px;width:0%;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+
+  /* TIMELINE */
+  .timeline-section{background:var(--card);border-radius:var(--radius);padding:48px 40px;border:1px solid rgba(0,180,216,0.12)}
+  .tl-slider-wrap{position:relative;margin:32px 0 20px}
+  .tl-track{position:relative;height:6px;background:rgba(255,255,255,.08);border-radius:3px;cursor:pointer}
+  .tl-fill{height:100%;background:linear-gradient(90deg,var(--teal2),var(--teal));border-radius:3px;width:100%;transition:width .15s}
+  .tl-thumb{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--gold));position:absolute;top:50%;transform:translate(-50%,-50%);cursor:grab;box-shadow:0 0 0 4px rgba(0,180,216,.25);transition:box-shadow .2s;user-select:none}
+  .tl-thumb:active{cursor:grabbing;box-shadow:0 0 0 8px rgba(0,180,216,.2)}
+  .tl-years{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:10px;padding:0 2px}
+  .tl-card{background:var(--navy2);border-radius:12px;border:1px solid rgba(0,180,216,.2);padding:28px 32px;min-height:170px;transition:opacity .3s}
+  .tl-card-company{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:6px}
+  .tl-card-role{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+  .tl-card-period{font-size:.83rem;color:var(--muted);margin-bottom:14px}
+  .tl-card-bullets{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .tl-card-bullets li{font-size:.88rem;color:rgba(255,255,255,.78);padding-left:16px;position:relative;line-height:1.5}
+  .tl-card-bullets li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:.75rem;top:1px}
+  .tl-year-display{text-align:center;font-size:3rem;font-weight:900;color:rgba(255,255,255,.06);letter-spacing:4px;margin-bottom:20px;font-variant-numeric:tabular-nums}
+
+  /* EXPERIENCE */
+  .exp-list{display:flex;flex-direction:column;gap:24px}
+  .exp-card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,180,216,.1);padding:32px;transition:border-color .25s,transform .25s}
+  .exp-card:hover{border-color:rgba(0,180,216,.35);transform:translateY(-3px)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .exp-role{font-size:1.1rem;font-weight:700}
+  .exp-period{font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.05);padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .exp-company{color:var(--teal);font-size:.88rem;font-weight:600;margin-bottom:16px}
+  .exp-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .exp-bullets li{font-size:.88rem;color:rgba(255,255,255,.75);padding-left:18px;position:relative;line-height:1.55}
+  .exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.7rem;top:2px}
+
+  /* EDUCATION */
+  .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .edu-card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,180,216,.1);padding:28px;transition:.25s}
+  .edu-card:hover{border-color:rgba(233,196,106,.3)}
+  .edu-icon{font-size:1.8rem;margin-bottom:14px}
+  .edu-school{font-size:.8rem;color:var(--teal);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .edu-degree{font-size:1rem;font-weight:700;margin-bottom:4px;line-height:1.35}
+  .edu-year{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+  .edu-notes{font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.5}
+
+  /* CERTS */
+  .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .cert-card{background:var(--card);border-radius:12px;border:1px solid rgba(0,180,216,.1);padding:20px 24px;display:flex;align-items:center;gap:16px;transition:.2s}
+  .cert-card:hover{border-color:rgba(0,180,216,.3)}
+  .cert-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,rgba(0,119,182,.3),rgba(0,180,216,.15));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .cert-name{font-size:.88rem;font-weight:700;margin-bottom:3px}
+  .cert-org{font-size:.76rem;color:var(--muted)}
+
+  /* SKILLS TAGS */
+  .skills-section{background:var(--card);border-radius:var(--radius);padding:40px;border:1px solid rgba(0,180,216,.1)}
+  .skills-group{margin-bottom:28px}
+  .skills-group:last-child{margin-bottom:0}
+  .skills-group-title{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+  .skills-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-tag{padding:6px 14px;background:rgba(0,180,216,.08);border:1px solid rgba(0,180,216,.2);border-radius:30px;font-size:.8rem;color:rgba(255,255,255,.8);transition:.2s}
+  .skill-tag:hover{background:rgba(0,180,216,.18);border-color:rgba(0,180,216,.5)}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:16px}
+  .contact-item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:12px;padding:18px 22px;border:1px solid rgba(0,180,216,.1)}
+  .contact-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .contact-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+  .contact-value{font-size:.9rem;font-weight:600}
+  .contact-cta{background:linear-gradient(135deg,rgba(0,119,182,.2),rgba(0,180,216,.1));border:1px solid rgba(0,180,216,.25);border-radius:var(--radius);padding:40px;text-align:center}
+  .contact-cta h3{font-size:1.4rem;font-weight:800;margin-bottom:12px}
+  .contact-cta p{color:var(--muted);font-size:.9rem;margin-bottom:28px;line-height:1.6}
+
+  /* FOOTER */
+  footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(255,255,255,.06);padding:28px 24px;text-align:center;color:var(--muted);font-size:.8rem}
+
+  /* DIVIDER */
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,180,216,.3),transparent);margin:0 auto}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .photo-wrap{width:240px;height:280px;margin:0 auto}
+    .photo-card{order:-1}
+    .hero-tagline{margin:0 auto 32px}
+    .hero-cta{justify-content:center}
+    .hero-badges{justify-content:center}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat-item:nth-child(2){border-right:none}
+    .stat-item:nth-child(3){border-top:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06)}
+    .stat-item:last-child{border-top:1px solid rgba(255,255,255,.06)}
+    .radar-wrap{grid-template-columns:1fr}
+    .edu-grid{grid-template-columns:1fr}
+    .cert-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .hamburger{display:flex}
+    .nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--navy);flex-direction:column;padding:16px 24px 24px;gap:16px;border-bottom:1px solid rgba(0,180,216,.15)}
+    .nav-links.open{display:flex}
+    .timeline-section{padding:28px 20px}
+  }
+  @media(max-width:600px){
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    section{padding:60px 16px}
+    .tl-card{padding:20px}
+    .exp-card{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Sarah Lee</div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+      <li><a href="#timeline" onclick="closeMenu()">Career</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#education" onclick="closeMenu()">Education</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-role">Senior HR Business Partner · Organisational Development</div>
+      <h1>Hi, I'm <span>Sarah Lee</span> —<br>People Strategy<br>That Moves Business.</h1>
+      <p class="hero-tagline">8 years turning people challenges into competitive advantage — at DBS Bank, Grab, and Prudential. I partner with senior leaders to build cultures where talent thrives and organisations grow.</p>
+      <div class="hero-badges">
+        <span class="badge">IHRP Senior Professional</span>
+        <span class="badge">CPHR · SHRM</span>
+        <span class="badge">Workday Certified</span>
+        <span class="badge">NUS Merit Scholar</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn btn-outline">View My Work</a>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-wrap">
+        <img src="photo.jpeg" alt="Sarah Lee" loading="eager">
+      </div>
+      <div class="photo-tag" style="margin-top:28px;position:relative;left:0;transform:none;justify-content:center">
+        <span class="dot"></span>
+        <span>Open to opportunities · Singapore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section style="padding:70px 24px">
+  <div class="section-inner">
+    <div class="stats-bg">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item">
+          <span class="stat-num" data-target="8" data-suffix="+">0</span>
+          <span class="stat-label">Years of HR<br>Experience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="600" data-suffix="+">0</span>
+          <span class="stat-label">Staff Supported<br>at DBS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="14" data-suffix="pt">0</span>
+          <span class="stat-label">Engagement Score<br>Improvement</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="22" data-suffix="%">0</span>
+          <span class="stat-label">Reduction in<br>Time-to-Hire</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS RADAR -->
+<section id="skills" style="padding:80px 24px">
+  <div class="section-inner">
+    <div class="section-label">Competency Profile</div>
+    <div class="section-title">Skills at a <em>Glance</em></div>
+    <div class="radar-wrap">
+      <canvas id="radarCanvas" width="400" height="400"></canvas>
+      <div class="skill-legend" id="skillLegend">
+        <div class="legend-item">
+          <div class="legend-bar-wrap">
+            <div class="legend-label"><span>Stakeholder Management</span><span>92%</span></div>
+            <div class="legend-bar"><div class="legend-fill" style="background:linear-gradient(90deg,#0077b6,#00b4d8)" data-width="92"></div></div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bar-wrap">
+            <div class="legend-label"><span>Talent Acquisition</span><span>90%</span></div>
+            <div class="legend-bar"><div class="legend-fill" style="background:linear-gradient(90deg,#0077b6,#00b4d8)" data-width="90"></div></div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bar-wrap">
+            <div class="legend-label"><span>Change Management</span><span>86%</span></div>
+            <div class="legend-bar"><div class="legend-fill" style="background:linear-gradient(90deg,#0077b6,#00b4d8)" data-width="86"></div></div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bar-wrap">
+            <div class="legend-label"><span>Employee Relations</span><span>88%</span></div>
+            <div class="legend-bar"><div class="legend-fill" style="background:linear-gradient(90deg,#0077b6,#00b4d8)" data-width="88"></div></div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bar-wrap">
+            <div class="legend-label"><span>Org Design</span><span>82%</span></div>
+            <div class="legend-bar"><div class="legend-fill" style="background:linear-gradient(90deg,#0077b6,#00b4d8)" data-width="82"></div></div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bar-wrap">
+            <div class="legend-label"><span>L&D / Facilitation</span><span>84%</span></div>
+            <div class="legend-bar"><div class="legend-fill" style="background:linear-gradient(90deg,#0077b6,#00b4d8)" data-width="84"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Skill Tags -->
+    <div style="margin-top:48px">
+      <div class="skills-section">
+        <div class="skills-group">
+          <div class="skills-group-title">HR & People</div>
+          <div class="skills-tags">
+            <span class="skill-tag">HRBP / Generalist</span>
+            <span class="skill-tag">Talent Acquisition</span>
+            <span class="skill-tag">Performance Management</span>
+            <span class="skill-tag">Employee Relations</span>
+            <span class="skill-tag">Organisational Design</span>
+            <span class="skill-tag">MOM / EA Compliance</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-title">Tools & Systems</div>
+          <div class="skills-tags">
+            <span class="skill-tag">Workday HRIS</span>
+            <span class="skill-tag">SAP SuccessFactors</span>
+            <span class="skill-tag">Microsoft 365</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">DocuSign</span>
+            <span class="skill-tag">Taleo / Greenhouse</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-title">Soft Skills</div>
+          <div class="skills-tags">
+            <span class="skill-tag">Stakeholder Management</span>
+            <span class="skill-tag">Facilitation & Training</span>
+            <span class="skill-tag">Data Analysis</span>
+            <span class="skill-tag">Change Management</span>
+            <span class="skill-tag">Executive Communication</span>
+            <span class="skill-tag">Coaching</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE SLIDER -->
+<section id="timeline" style="padding:80px 24px;background:rgba(0,0,0,.15)">
+  <div class="section-inner">
+    <div class="section-label">Career Journey</div>
+    <div class="section-title">Drag Through My <em>Story</em></div>
+    <div class="timeline-section">
+      <div class="tl-year-display" id="tlYearDisplay">2021</div>
+      <div class="tl-slider-wrap">
+        <div class="tl-track" id="tlTrack">
+          <div class="tl-fill" id="tlFill"></div>
+          <div class="tl-thumb" id="tlThumb"></div>
+        </div>
+        <div class="tl-years">
+          <span>2016</span><span>2018</span><span>2021</span><span>2026</span>
+        </div>
+      </div>
+      <div class="tl-card" id="tlCard">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="padding:80px 24px">
+  <div class="section-inner">
+    <div class="section-label">Work History</div>
+    <div class="section-title">Where I've Made an <em>Impact</em></div>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">Senior HR Business Partner</span>
+          <span class="exp-period">Jan 2021 – Present</span>
+        </div>
+        <div class="exp-company">DBS Bank · Singapore</div>
+        <ul class="exp-bullets">
+          <li>Partner with 4 business divisions (~600 staff) on talent planning, performance management, and leadership development.</li>
+          <li>Led a bank-wide employee experience initiative that improved engagement scores by <strong>14 points</strong> over 18 months.</li>
+          <li>Redesigned the graduate recruitment framework, reducing time-to-hire by <strong>22%</strong> and improving offer acceptance rate.</li>
+          <li>Facilitated quarterly leadership workshops on psychological safety and inclusive management practices.</li>
+          <li>Managed HR aspects of two internal restructuring exercises, including redeployment, communication, and wellbeing support.</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">HR Business Partner</span>
+          <span class="exp-period">Aug 2018 – Dec 2020</span>
+        </div>
+        <div class="exp-company">Grab Holdings · Singapore</div>
+        <ul class="exp-bullets">
+          <li>Supported rapid headcount growth from <strong>200 to 450 staff</strong> in Singapore through structured onboarding and career pathways.</li>
+          <li>Co-designed Grab Singapore's first Manager Effectiveness Programme, adopted by <strong>120 people managers</strong>.</li>
+          <li>Handled employee relations cases across Singapore and Malaysia, ensuring fair and consistent outcomes.</li>
+          <li>Implemented HRIS (Workday) for the Singapore entity, training 30 HR and finance users.</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">HR Executive</span>
+          <span class="exp-period">Jul 2016 – Jul 2018</span>
+        </div>
+        <div class="exp-company">Prudential Singapore · Singapore</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end recruitment for mid-management and professional roles across actuarial, compliance, and operations.</li>
+          <li>Coordinated annual performance review and salary benchmarking cycles for <strong>800+ employees</strong>.</li>
+          <li>Supported SkillsFuture and MOM reporting requirements; maintained compliance with Employment Act obligations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education" style="padding:80px 24px">
+  <div class="section-inner">
+    <div class="section-label">Academic Background</div>
+    <div class="section-title">Education & <em>Foundations</em></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-school">National University of Singapore</div>
+        <div class="edu-degree">BBA (Human Resource Management)</div>
+        <div class="edu-year">2012 – 2016</div>
+        <div class="edu-notes">Dean's List AY2015/16 · NUS Merit Scholarship · Specialisation in Organisational Behaviour</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">📚</div>
+        <div class="edu-school">Raffles Junior College</div>
+        <div class="edu-degree">GCE A-Levels</div>
+        <div class="edu-year">2010 – 2011</div>
+        <div class="edu-notes">4 'H2' distinctions incl. Economics & Mathematics · House Committee · Volleyball Captain</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">🏅</div>
+        <div class="edu-school">Nanyang Girls' High School</div>
+        <div class="edu-degree">GCE O-Levels</div>
+        <div class="edu-year">2006 – 2009</div>
+        <div class="edu-notes">L1R5: 6 · Prefect · Best in Humanities Award</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="padding:0 24px 80px">
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <div class="section-title">Certifications & <em>Development</em></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">IHRP Senior Professional (IHRP-SP)</div>
+          <div class="cert-org">Institute for Human Resource Professionals · 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📋</div>
+        <div>
+          <div class="cert-name">SkillsFuture for HR – Workforce Planning</div>
+          <div class="cert-org">SNEF · 2021</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✅</div>
+        <div>
+          <div class="cert-name">Certified Practitioner in Human Resources (CPHR)</div>
+          <div class="cert-org">SHRM · 2020</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎯</div>
+        <div>
+          <div class="cert-name">Advanced Certificate in Training & Assessment (ACTA)</div>
+          <div class="cert-org">Workforce Singapore · 2019</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:80px 24px">
+  <div class="section-inner">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Ready to <em>Talk?</em></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Singapore 529123</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">Mobile</div>
+            <div class="contact-value"><a href="tel:+6591234567" style="color:inherit">+65 9123 4567</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:sarah.lee@email.com" style="color:inherit">sarah.lee@email.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value"><a href="https://linkedin.com/in/sarahlee-sg" target="_blank" style="color:var(--teal)">linkedin.com/in/sarahlee-sg</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <h3>Open to the Right Opportunity</h3>
+        <p>Whether you're building a people function from scratch, scaling a high-growth team, or transforming an existing HR practice — I'd love to have that conversation.</p>
+        <a href="mailto:sarah.lee@email.com" class="btn btn-primary" style="display:inline-block">Send me a message →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sarah Lee · Senior HR Business Partner · Singapore</p>
+</footer>
+
+<script>
+// ── NAV HAMBURGER ──────────────────────────────────
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+function closeMenu(){document.getElementById('navLinks').classList.remove('open')}
+
+// ── STAT COUNTERS (IntersectionObserver) ──────────
+const statNums = document.querySelectorAll('.stat-num');
+let statsRun = false;
+function runCounters(){
+  if(statsRun)return; statsRun=true;
+  statNums.forEach(el=>{
+    const target=+el.dataset.target, suffix=el.dataset.suffix||'';
+    const dur=1800, step=16;
+    const inc=target/(dur/step);
+    let cur=0;
+    const t=setInterval(()=>{
+      cur=Math.min(cur+inc,target);
+      el.textContent=Math.round(cur)+suffix;
+      if(cur>=target)clearInterval(t);
+    },step);
+  });
+}
+const statsObs=new IntersectionObserver(e=>{if(e[0].isIntersecting)runCounters()},{threshold:.3});
+statsObs.observe(document.getElementById('statsGrid'));
+
+// ── RADAR CHART ────────────────────────────────────
+const radarCanvas=document.getElementById('radarCanvas');
+const ctx=radarCanvas.getContext('2d');
+const skills=[
+  {label:'Stakeholder\nMgmt',val:.92},
+  {label:'Talent\nAcquisition',val:.90},
+  {label:'Employee\nRelations',val:.88},
+  {label:'Change\nMgmt',val:.86},
+  {label:'L&D /\nFacilitation',val:.84},
+  {label:'Org\nDesign',val:.82},
+];
+const N=skills.length;
+let radarProgress=0, radarAnim=null, radarStarted=false;
+
+function drawRadar(progress){
+  const W=radarCanvas.width, H=radarCanvas.height;
+  const cx=W/2, cy=H/2, R=Math.min(W,H)/2-50;
+  ctx.clearRect(0,0,W,H);
+
+  // Grid rings
+  for(let r=1;r<=5;r++){
+    ctx.beginPath();
+    for(let i=0;i<N;i++){
+      const ang=-Math.PI/2+(2*Math.PI/N)*i;
+      const x=cx+Math.cos(ang)*R*(r/5);
+      const y=cy+Math.sin(ang)*R*(r/5);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle=`rgba(0,180,216,${0.06+r*0.03})`;
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  // Axes
+  for(let i=0;i<N;i++){
+    const ang=-Math.PI/2+(2*Math.PI/N)*i;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);
+    ctx.strokeStyle='rgba(0,180,216,0.15)';
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  // Data shape (animated)
+  const p=Math.min(progress,1);
+  ctx.beginPath();
+  for(let i=0;i<N;i++){
+    const ang=-Math.PI/2+(2*Math.PI/N)*i;
+    const v=skills[i].val*p;
+    const x=cx+Math.cos(ang)*R*v;
+    const y=cy+Math.sin(ang)*R*v;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  grad.addColorStop(0,'rgba(0,119,182,0.45)');
+  grad.addColorStop(1,'rgba(0,180,216,0.15)');
+  ctx.fillStyle=grad;
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,180,216,0.9)';
+  ctx.lineWidth=2.5;
+  ctx.stroke();
+
+  // Data points
+  for(let i=0;i<N;i++){
+    const ang=-Math.PI/2+(2*Math.PI/N)*i;
+    const v=skills[i].val*p;
+    const x=cx+Math.cos(ang)*R*v;
+    const y=cy+Math.sin(ang)*R*v;
+    ctx.beginPath();
+    ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle='#00b4d8';
+    ctx.fill();
+    ctx.strokeStyle='#fff';
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+  }
+
+  // Labels
+  ctx.fillStyle='rgba(255,255,255,0.82)';
+  ctx.font='bold 11px Segoe UI, sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  for(let i=0;i<N;i++){
+    const ang=-Math.PI/2+(2*Math.PI/N)*i;
+    const lx=cx+Math.cos(ang)*(R+32);
+    const ly=cy+Math.sin(ang)*(R+32);
+    const lines=skills[i].label.split('\n');
+    lines.forEach((ln,idx)=>{
+      ctx.fillText(ln,lx,ly+(idx-lines.length/2+.5)*14);
+    });
+  }
+}
+
+function startRadar(){
+  if(radarStarted)return; radarStarted=true;
+  const start=performance.now();
+  const dur=1600;
+  function frame(now){
+    radarProgress=(now-start)/dur;
+    drawRadar(radarProgress);
+    if(radarProgress<1)requestAnimationFrame(frame);
+    else{
+      drawRadar(1);
+      // Animate legend bars
+      document.querySelectorAll('.legend-fill').forEach(b=>{
+        b.style.width=b.dataset.width+'%';
+      });
+    }
+  }
+  requestAnimationFrame(frame);
+}
+drawRadar(0);
+const radarObs=new IntersectionObserver(e=>{if(e[0].isIntersecting)startRadar()},{threshold:.25});
+radarObs.observe(radarCanvas);
+
+// ── CAREER TIMELINE SLIDER ─────────────────────────
+const tlData=[
+  {
+    year:2016,endYear:2018,
+    company:'Prudential Singapore',
+    role:'HR Executive',
+    period:'Jul 2016 – Jul 2018',
+    bullets:[
+      'Managed end-to-end recruitment for mid-management roles across actuarial, compliance & ops.',
+      'Coordinated annual performance review & salary benchmarking cycles for 800+ employees.',
+      'Ensured MOM/Employment Act compliance across reporting and policy.',
+    ]
+  },
+  {
+    year:2018,endYear:2021,
+    company:'Grab Holdings',
+    role:'HR Business Partner',
+    period:'Aug 2018 – Dec 2020',
+    bullets:[
+      'Scaled Singapore headcount from 200 → 450 through structured onboarding & career pathways.',
+      'Co-designed Grab SG\'s first Manager Effectiveness Programme, adopted by 120 managers.',
+      'Implemented Workday HRIS for the Singapore entity; trained 30 HR & finance users.',
+    ]
+  },
+  {
+    year:2021,endYear:2026,
+    company:'DBS Bank',
+    role:'Senior HR Business Partner',
+    period:'Jan 2021 – Present',
+    bullets:[
+      'Partner with 4 business divisions (~600 staff) on talent planning & leadership development.',
+      'Led engagement initiative: +14 points over 18 months. Reduced time-to-hire by 22%.',
+      'Facilitated leadership workshops on psychological safety & inclusive management.',
+    ]
+  },
+];
+
+const minYear=2016, maxYear=2026;
+const track=document.getElementById('tlTrack');
+const thumb=document.getElementById('tlThumb');
+const fill=document.getElementById('tlFill');
+const card=document.getElementById('tlCard');
+const yearDisp=document.getElementById('tlYearDisplay');
+
+function getRole(year){
+  for(let i=tlData.length-1;i>=0;i--){
+    if(year>=tlData[i].year)return tlData[i];
+  }
+  return tlData[0];
+}
+
+function setSlider(pct){
+  pct=Math.max(0,Math.min(1,pct));
+  const year=Math.round(minYear+pct*(maxYear-minYear));
+  thumb.style.left=`${pct*100}%`;
+  fill.style.width=`${pct*100}%`;
+  yearDisp.textContent=year;
+  const d=getRole(year);
+  card.innerHTML=`
+    <div class="tl-card-company">${d.company}</div>
+    <div class="tl-card-role">${d.role}</div>
+    <div class="tl-card-period">${d.period}</div>
+    <ul class="tl-card-bullets">${d.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+  `;
+}
+
+// Init at 2021
+setSlider((2021-minYear)/(maxYear-minYear));
+
+function getPct(clientX){
+  const rect=track.getBoundingClientRect();
+  return (clientX-rect.left)/rect.width;
+}
+
+// Mouse drag
+thumb.addEventListener('mousedown',e=>{
+  e.preventDefault();
+  const move=ev=>setSlider(getPct(ev.clientX));
+  const up=()=>{document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up)};
+  document.addEventListener('mousemove',move);
+  document.addEventListener('mouseup',up);
+});
+
+// Touch drag
+thumb.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  const move=ev=>setSlider(getPct(ev.touches[0].clientX));
+  const up=()=>{document.removeEventListener('touchmove',move);document.removeEventListener('touchend',up)};
+  document.addEventListener('touchmove',move,{passive:false});
+  document.addEventListener('touchend',up);
+},{passive:false});
+
+// Click on track
+track.addEventListener('click',e=>{
+  if(e.target===thumb)return;
+  setSlider(getPct(e.clientX));
+});
+</script>
+</body>
+</html>
